@@ -1,7 +1,40 @@
+# Git
 .git
-__pycache__
-*.pyc
+.gitignore
+
+# Документация и файлы сборки (в образе не нужны)
+README.md
+Dockerfile
+.dockerignore
+
+# Локальные базы данных — не должны попадать в образ
+*.db
+*.sqlite
+*.sqlite3
+app/data/
+
+# Секреты и конфигурация окружения
 .env
-.venv
-venv
-notes-data
+.env.*
+*.pem
+*.key
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+
+# Кеши Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Виртуальные окружения
+.venv/
+venv/
+env/
+ENV/
+
+# Логи
+*.log

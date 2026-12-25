@@ -95,12 +95,8 @@ def index():
     with closing(connect()) as db:
         notes = db.execute("SELECT id, text FROM notes ORDER BY id DESC").fetchall()
     return render_template_string(
-        PAGE,
-        name=APP_NAME,
-        version=APP_VERSION,
-        hostname=socket.gethostname(),
-        db_path=str(DB_PATH),
-        notes=notes,
+        PAGE, name=APP_NAME, version=APP_VERSION,
+        hostname=socket.gethostname(), db_path=str(DB_PATH), notes=notes,
     )
 
 
@@ -131,7 +127,9 @@ def health():
     except sqlite3.Error:
         logger.exception("Database health check failed")
         return jsonify(status="error", version=APP_VERSION), 503
-    return jsonify(status="ok", version=APP_VERSION, hostname=socket.gethostname())
+    return jsonify(
+        status="ok", version=APP_VERSION, hostname=socket.gethostname()
+    )
 
 
 if __name__ == "__main__":
